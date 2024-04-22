@@ -11,7 +11,7 @@ int	main(int argc, char** argv)
 {
 	int fd;
 	char *file;
-	int	i;
+	char *string;
 
 	if (argc > 2)
 		return (0);
@@ -23,14 +23,18 @@ int	main(int argc, char** argv)
 		if (fd == -1)
 			printf("FILE ERROR");
 		else
-		{
-			i = -1;
-			while (++i < 2)
-			printf("Linea: %s", get_next_line(fd));
+		{	
+			while (1)
+			{
+				string = get_next_line(fd);
+				if(!string)
+					break ;
+				printf("%s", string);
+				printf("|");
+				free(string);
+			}
 		}
 	}
-		
-
 	return (0);
 }
 ```
